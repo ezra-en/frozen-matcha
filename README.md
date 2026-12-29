@@ -1,9 +1,7 @@
 > ## Community continuation — compatibility & bug-fix only fork
-> This is a community-maintained, **compatibility and bug-fix only** fork of **Matcha Flavoured** by Klei (`klei_wright`), taken from upstream commit `383e4fdf` — **1.12.10 for Minecraft 26.3** — after the upstream GitHub repository and Modrinth project went offline in December 2026.
+> **Derivative-work disclosure:** This is an unofficial, community-maintained, **compatibility and bug-fix only** derivative work of **Matcha Flavoured** by Klei (`klei_wright`), based on upstream commit `383e4fdf` — **1.12.10 for Minecraft 26.3**. The original GitHub repository and Modrinth project were taken down in December 2026, so we cannot provide links to them. Not affiliated with or endorsed by the original author. All original code, data, assets and credits remain the work of Klei and the Matcha Flavoured contributors; this fork stays under **CC-BY-NC-SA-4.0**.
 >
-> We run a forever world on this pack, so we are keeping it running: preserving compatibility with the addon mods/data packs we use and fixing bugs. This is **not** a content or feature fork — no new items, mechanics, or art. See [FORK.md](FORK.md) for scope, compatibility targets, and what we plan to patch.
->
-> Not affiliated with or endorsed by the original author. All original work and credits remain; this fork stays under **CC-BY-NC-SA-4.0**. We have not contacted the original author or the community wiki yet; see [FORK.md](FORK.md) for how we plan to handle that.
+> We run a forever world on this pack, so we are keeping it running: preserving compatibility with the addon mods/data packs we use and fixing bugs. This is **not** a content or feature fork — no new items, mechanics, or art. See [FORK.md](FORK.md) for scope, compatibility targets, and what we plan to patch. We have not contacted the original author or the community wiki yet; see [FORK.md](FORK.md) for how we plan to handle that.
 >
 > **AI-assisted:** code, documentation and tests in this fork are written with AI assistance, under a human maintainer. **No new art assets** are planned here — art and visual compatibility stay with the existing companion/addon mods.
 
@@ -11,7 +9,7 @@
 
 Matcha Flavoured is a datapack designed to reward casual and non-technical players who don't enjoy making mob farms, or engaging in the technical aspects of minecraft. The goal being for casual players, who like to play slowly, to be able to gather the same amount of resources technical players do in the same amount of time. 
 
-This Github repo is for a more developer-facing community. If you'd like to help, you're in the right place! Otherwise, you may find it better to go check out the Modrinth page: [Modrinth](https://modrinth.com/datapack/matcha-flavoured)
+This Github repo is for a more developer-facing community. If you'd like to help, you're in the right place! Otherwise, you may find it better to go check out the Modrinth page — the original project has since been taken down, see [FORK.md](FORK.md).
 
 
 ## Contents
@@ -68,7 +66,7 @@ So there's bound to be bugs and issues I haven’t found. Please excuse my amate
 
 Also I have a Kofi: [Kofi](https://ko-fi.com/kleiwright)
 
-I made github though: [here](https://github.com/kleiwright/matcha-flavoured)
+I made github though: `github.com/kleiwright/matcha-flavoured` (the original repository is no longer available)
 
 
 ### Major Known Bugs

@@ -1,8 +1,8 @@
 # Matcha Flavoured — community continuation (compatibility & bug-fix only)
 
-This repository is a community fork of [Matcha Flavoured](https://github.com/kleiwright/matcha-flavoured) by Klei (`klei_wright`).
+This repository is an unofficial community **derivative work** of **Matcha Flavoured** by Klei (`klei_wright`).
 
-- **Forked from:** upstream `26.3` at commit `383e4fdf` ("Sunflower Variants"), which is **Matcha Flavoured 1.12.10 for Minecraft 26.3**.
+- **Derivative work:** based on Matcha Flavoured upstream `26.3` at commit `383e4fdf` ("Sunflower Variants"), which is **Matcha Flavoured 1.12.10 for Minecraft 26.3**. The original GitHub repository and Modrinth project were taken down in December 2026, so **we cannot provide links to them** — we credit the original by name and author only.
 - **Why:** the upstream GitHub repository and Modrinth project were made private / had every version deleted in December 2026. We play on a forever world using Matcha Flavoured, so we need the pack to stay maintained, compatible and bug-fixed for 26.3 going forward.
 - **What it is:** the same datapack/mod (namespaces `matcha:`, `matcha_item:`, `matcha_legacy:`, item ids and components, loot tables, functions and pack filters are kept intact), plus **only** compatibility work and bug fixes. We are not adding new content, features, mechanics or art.
 - **What it is not:** an official release, and not affiliated with or endorsed by Klei. If the upstream project returns, we want to rebase our changes on top of it.
@@ -64,6 +64,16 @@ Planned checks before releases: static validation of data files, a headless Mine
 ## Git history note
 
 The upstream repository was deleted/made private before a complete clone could be made. This repository starts from the **1.12.10 snapshot** (upstream commit `383e4fdf`, "Sunflower Variants", 2026-11-30) rather than carrying the old upstream commit history.
+
+## Modrinth listing (draft — not published yet)
+
+When registering the new Modrinth project, the page must state up front:
+
+> **Unofficial derivative work.** This project is a community compatibility and bug-fix continuation of **Matcha Flavoured** by Klei (`klei_wright`), based on the 1.12.10 for Minecraft 26.3 snapshot (upstream commit `383e4fdf`). The original Modrinth project and GitHub repository were taken down in December 2026, so no links to them are available. This project is not affiliated with or endorsed by the original author. All original code, data, textures, music and credits remain the work of Klei and the Matcha Flavoured contributors. Licensed under CC-BY-NC-SA-4.0.
+>
+> **Contains AI-generated content:** code, documentation and tests in this fork are written with AI assistance, under a human maintainer who reviews and owns the changes. No AI-generated art assets are included; all textures, models and audio remain the human-made originals from the Matcha Flavoured contributors and addon authors.
+
+Planned project settings: new Modrinth project (do not reuse or claim the upstream project id); the **"Contains AI-generated content"** content disclosure enabled; human-made or text-only icon/banner (no AI-generated images anywhere on the page); links only to this repository and to the compatibility addons listed above.
 
 ## License and credits
 
