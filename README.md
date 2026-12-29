@@ -61,12 +61,17 @@ You might not want to put this into a pre-existing world, as items have been shu
 **UPDATING** Just replace the zips in BOTH (RP and DP) locations, it will be fine, the only thing that will (should) break are items not stacking with each other, or a tool/trade not being updated, both of which can be fixed in-game with Amnestics and Grindstone villager. If you see something like "item.kleispack.filler" that means you only updated the DP and not the RP (Or I forgot a lang)
 
 
-### This Pack was ORIGINALLY Made by One Guy
-So there's bound to be bugs and issues I haven’t found. Please excuse my amateur production and if you have feedback, suggestions, or bugs, let me know [here](https://docs.google.com/forms/d/e/1FAIpQLSefX4JnnXGkIhsP_B8fmuy8_X3bf2XOAWzMqDVg-L0BM8ZZUA/viewform?usp=sharing&ouid=113389663213152539829). 
+### ~~This Pack was ORIGINALLY Made by One Guy~~
 
-Also I have a Kofi: [Kofi](https://ko-fi.com/kleiwright)
+> **Frozen Matcha maintainer note:** everything in this section is kept from the old upstream README for history and is **outdated**.
+> - **We are not asking for donations.** The Ko-fi below belongs to the original author (Klei), not to this fork.
+> - **Feedback, suggestions and bugs:** please open a **GitHub issue** at <https://github.com/ezra-en/frozen-matcha/issues> — do not use the old Google Form.
 
-I made github though: `github.com/kleiwright/matcha-flavoured` (the original repository is no longer available)
+~~So there's bound to be bugs and issues I haven’t found. Please excuse my amateur production and if you have feedback, suggestions, or bugs, let me know [here](https://docs.google.com/forms/d/e/1FAIpQLSefX4JnnXGkIhsP_B8fmuy8_X3bf2XOAWzMqDVg-L0BM8ZZUA/viewform?usp=sharing&ouid=113389663213152539829).~~
+
+~~Also I have a Kofi: [Kofi](https://ko-fi.com/kleiwright)~~
+
+~~I made github though: `github.com/kleiwright/matcha-flavoured` (the original repository is no longer available)~~
 
 
 ### Major Known Bugs
