@@ -63,6 +63,17 @@ Our own server plays with different preferences (for example heart loss on death
 ### Testing
 Planned checks before releases: static validation of data files, a headless Minecraft 26.3 boot test with the datapack/mod loaded, and compat boot tests with the addons above. See the repository issues/workflows for what is in place.
 
+## Building and releasing
+
+- **CI build:** `.github/workflows/build.yml` runs on pushes/PRs to `26.3` and on manual dispatch. It syncs the version metadata and uploads artifact files to the run.
+- **Version source of truth:** the `VERSION` file. Run `node scripts/set-version.mjs <version>` (e.g. `1.12.10+fork.2`) to update it together with the mod metadata (`Auxiliary/MF_mod`), both `pack.mcmeta` descriptions, the on-load chat message, and Matcha's internal `version_number` score (derived from the base version, e.g. `1.12.10` → `11210`).
+- **Publish a release:** bump the version, commit, push to `26.3`, then push a matching tag, e.g. `git tag v1.12.10+fork.2 && git push origin v1.12.10+fork.2`. The tag must match `VERSION` (with a leading `v`); the workflow then publishes a GitHub Release.
+- **Release assets:**
+  - `matcha-flavoured-<version>.jar` — the mod (data + assets). Server: `mods/`; client: `mods/`.
+  - `MFRP_<version>_26_3.zip` — resource pack for clients (`resourcepacks/`).
+  - `matcha-flavoured-datapack-<version>.zip`, `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip`, `SHA256SUMS.txt`.
+- **Datapack boot test:** `.github/workflows/datapack-release-snapshot.yml` is pinned to Minecraft 26.3.
+
 ## Git history note
 
 The upstream repository was deleted/made private before a complete clone could be made. This repository starts from the **1.12.10 snapshot** (upstream commit `383e4fdf`, "Sunflower Variants", 2026-11-30) rather than carrying the old upstream commit history.
