@@ -57,9 +57,6 @@ jobs:
           # Resource pack (clients)
           (cd MF_resourcepack && zip -q -r -X "$OUT/frozen-matcha-rp-${VERSION}.zip" .)
 
-          # Datapack-only zip
-          (cd MF_datapack && zip -q -r -X "$OUT/frozen-matcha-datapack-${VERSION}.zip" .)
-
           # Auxiliary packs
           (cd Auxiliary/MF_Accesible_RP && zip -q -r -X "$OUT/MF_Accesible_RP.zip" .)
           (cd Auxiliary/MF_FastLeaves_RP && zip -q -r -X "$OUT/MF_FastLeaves_RP.zip" .)
@@ -88,7 +85,6 @@ jobs:
           ### Assets
           - `frozen-matcha-${VERSION}.jar` — the mod (data + assets). **Server:** put in `mods/` (remove any older Matcha jar). **Client:** put in `mods/`.
           - `frozen-matcha-rp-${VERSION}.zip` — resource pack for **clients** (`resourcepacks/`).
-          - `frozen-matcha-datapack-${VERSION}.zip` — datapack-only zip (optional).
           - `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip` — optional auxiliary resource packs.
           - `SHA256SUMS.txt` — checksums.
           EOF

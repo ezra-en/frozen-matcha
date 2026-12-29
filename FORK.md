@@ -72,7 +72,8 @@ Planned checks before releases: static validation of data files, a headless Mine
 - **Release assets:**
   - `frozen-matcha-<version>.jar` — the mod (data + assets). Server: `mods/`; client: `mods/`.
   - `frozen-matcha-rp-<version>.zip` — resource pack for clients (`resourcepacks/`).
-  - `frozen-matcha-datapack-<version>.zip`, `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip`, `SHA256SUMS.txt`.
+  - `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip` (optional auxiliary resource packs), `SHA256SUMS.txt`.
+- **Mod only:** Frozen Matcha is distributed as a Fabric mod (no datapack download). Server: jar in `mods/`; client: jar in `mods/` + resource-pack zip in `resourcepacks/`.
 - **Datapack boot test:** `.github/workflows/datapack-release-snapshot.yml` is pinned to Minecraft 26.3.
 
 ## Git history note
