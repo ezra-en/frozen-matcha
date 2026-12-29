@@ -19,6 +19,7 @@ We keep these addons working with the fork:
 | Matcha's Delight (Matcha Flavoured x Farmer's Delight compat) | <https://modrinth.com/datapack/matcha-flavoured-x-farmers-delight-compat> | Farmer's Delight recipes / loot integration | **Target — to audit and boot-test** |
 | Natural Matcha (Matcha Flavoured x Naturalist compat) | <https://modrinth.com/datapack/natural-matcha-matcha-flavoured-compat-x-naturalist> | Naturalist integration | **Target — to audit and boot-test** |
 | Matcha Structure Loot | <https://modrinth.com/datapack/matchas-structure-loot> | Overlays `data/matcha/loot_table/**` (v5.3 ships 348 Matcha loot tables) | **Layout matches 1.12.10** apart from 4 new 1.12.10 food tables and 1 stale extra; boot test pending |
+| Vanilla Refresh | <https://modrinth.com/mod/vanilla-refresh> | QoL datapack/mod (sitting, day counter, mob health, etc.); ships its own `data/` pack and touches vanilla recipes/tags | **Known conflict — re-test needed.** 1.4.32 (tagged 26.3) failed registry freeze with `Unbound values in registry minecraft:recipe` (its pack filter removed vanilla recipes, which collides with Matcha's filtered vanilla data). Currently ignored on our server. Latest upstream is 1.4.33 (26.3/26.4) — untested |
 
 Compatibility means we do not rename or remove existing ids, namespaces, function paths, tags, scoreboards or pack filters those addons rely on, and we test boots with them installed. Statuses above say what has actually been verified so far — not what we hope will work.
 
@@ -38,6 +39,9 @@ Real defects in the pack that we intend to fix, each in its own clearly describe
 
 - **Stacked container remainder duplication** — water bottles stack to 64 in Matcha; using a stacked water bottle on dirt for mud returns **two glass bottles instead of one** (a vanilla remainder bug exposed by stackable bottles). Bowl-returning soup/meal foods need the same review where they can stack or return containers. *(To be confirmed in a test world, then patched.)*
 - Other confirmed bugs will be listed here as we work through them.
+
+### Compatibility work
+- **Vanilla Refresh:** investigate the `minecraft:recipe` registry-freeze conflict seen with 1.4.32 on 26.3 and test whether 1.4.33 resolves it; document any loader/pack-order fix or workaround (e.g. keeping it disabled until upstream fixes the filter).
 
 ### Config (server preferences)
 Our own server plays with different preferences (for example heart loss on death and forced Hard difficulty). Those are **preferences, not patches**: they will live behind optional, documented config (off by default so upstream behaviour is unchanged) rather than being baked into the pack.
