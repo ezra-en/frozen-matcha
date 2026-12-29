@@ -40,21 +40,23 @@ for (const f of ["Auxiliary/MF_mod/META-INF/mods.toml", "Auxiliary/MF_mod/META-I
 }
 for (const f of ["MF_datapack/pack.mcmeta", "MF_resourcepack/pack.mcmeta"]) {
   edit(f, (t) => {
-    const next = t.replace(/("text":\s*")[^"]+(",\s*\r?\n\s*"color":\s*"#908b8b")/, `$1${version}$2`);
-    if (next === t) {
+    const re = /("text":\s*")[^"]+(",\s*\r?\n\s*"color":\s*"#908b8b")/;
+    if (!re.test(t)) {
       console.error("ERROR: version line not found in " + f);
       failed = true;
+      return t;
     }
-    return next;
+    return t.replace(re, `$1${version}$2`);
   });
 }
 edit("MF_datapack/data/matcha/function/setup/load.mcfunction", (t) => {
-  const next = t.replace(/("with":\[")\S+?("\])/, `$1${version}$2`);
-  if (next === t) {
+  const re = /("with":\[")\S+?("\])/;
+  if (!re.test(t)) {
     console.error("ERROR: load message not found");
     failed = true;
+    return t;
   }
-  return next;
+  return t.replace(re, `$1${version}$2`);
 });
 {
   const f = "MF_datapack/data/matcha/function/setup/scoreboard/create_scoreboards.mcfunction";
