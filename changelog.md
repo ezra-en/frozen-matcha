@@ -1,0 +1,52 @@
+
+#### Small Tweaks and Additions
+- Buckets are now copper instead of Iron (Internet-Hyena + Me)
+  - People still felt they needed to rush iron, I want to give them as little excuse as possible to do that (except shields maybe)
+- Hunger being cleansed UI is less intrusive
+- Brown Dye and Green Dye are now craftable via other dyes (Kadincool)
+- Scaffold can now be made with sticks, bamboo-derived scaffold buffed
+- Saddles can now be made with copper
+- Step Height Intrinsic has been changed from +1m to +0.5m 
+  - The player default step height is 0.5, so the new total step height is 1m, instead of the old, 1.5m
+  - The "Step Icon 1" number will still be 1, and will now represent the total step height, instead of the additional step height
+  - This intrinic was moved from the sturdy leather boots, to the pants
+  - This means you can't walk over fences anymore
+  - If you want a step height total of >1m, you'll have to find them in structures
+- Dogs can now eat plants
+  - Baked Potatoes, Sweet Berries, Berry Mash, Baked Apples, Apples, Baked Pumpkin, Golden carrots, and Carrots (Dakota's favourite veg c:)
+  - Tomatoes were not added because they are toxic to dogs (dont give your dogs nightshades or alliums!)
+- Mob spawning on the surface can be re-enabled now by placing the dragon egg back on the ender dragon roost
+  - Picking up the dragon egg will banish evil instead of killing the dragon
+  - The first time you do this, a little victory song will play
+  - I will add adv in the future to make this more clear for first-time players, but Im waiting on the Update ecologic since the langs will get all kinds of messed up
+- Shelf Mushrooms are now an ingredient, and 3 new foods with it
+
+
+### Bugs & Technical Improvements
+- Mipmaps would cause the game to fail/mipmaps would not work, this has been fixed
+- Warding can no longer be smithed on to adamant
+- Husks now Spawn underground
+- Deepslate could be obtained without going underground, that has been fixed
+- Some foods could sometimes not be eaten, this has been fixed
+- Removed unused hunger predicates
+- Warding stones can no longer be placed on (and therefore delete) non-full blocks
+- Added '/trigger undo_heartbreaker', which will revert the "Minimum Hearts is now set to x" and increment it by 1
+  - AKA if something bugged out, and you're getting double minimum hearts messages, you can use this
+- Deepslate Iron did not drop double iron
+- Gold Ores could not have fortune applied to them
+- Fixed confusing Warding Sword and Shield Recipes (not-manu)
+- Fixed errant incorrect map translation keys (not-manu)
+- Turtle Shellmets can no longer be repaired with piths (HapppySpud)
+- Horse UI Fixed
+- ""Removed"" Xp (ThePinkPotato)
+  - Its invisible and makes no sound now...but you can still see the shadows
+- Removed main/* namespace and the old functions that were in it
+- Crafted vs Looted items would sometimes not stack, this has been fixed (not-manu)
+- Errant structures still had ingots as loot instead of raw materials, this has been fixed
+- Ghasts added to warding and warding stone targets
+- Ghast no longer drop loot unless killed by players
+- Straw recipe now unlocks proper
+- Fixed some synatax in errant files and removed unused redstone ore texture
+- Step height intrinsic has been changed from a attribute modifier to a enchantment attribute modifier
+  - I hope to convert all attributes to enchants as well
+  - This was done for the future Vermeil Alloy
