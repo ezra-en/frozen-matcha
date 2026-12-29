@@ -52,21 +52,21 @@ jobs:
           cp -r MF_datapack/. Auxiliary/MF_mod/
           cp -r MF_resourcepack/assets Auxiliary/MF_mod/assets
           cp MF_resourcepack/translation_credits.md Auxiliary/MF_mod/translation_credits.md
-          (cd Auxiliary/MF_mod && zip -q -r -X "$OUT/frozen-matcha-${VERSION}.jar" .)
+          (cd Auxiliary/MF_mod && zip -q -r -X "$OUT/fmf-${VERSION}+mod.jar" .)
 
           # Resource pack (clients)
-          (cd MF_resourcepack && zip -q -r -X "$OUT/frozen-matcha-rp-${VERSION}.zip" .)
+          (cd MF_resourcepack && zip -q -r -X "$OUT/fmf-${VERSION}+rp.zip" .)
 
           # Auxiliary packs
-          (cd Auxiliary/MF_Accesible_RP && zip -q -r -X "$OUT/MF_Accesible_RP.zip" .)
-          (cd Auxiliary/MF_FastLeaves_RP && zip -q -r -X "$OUT/MF_FastLeaves_RP.zip" .)
+          (cd Auxiliary/MF_Accesible_RP && zip -q -r -X "$OUT/fmf-${VERSION}+rp-accessible.zip" .)
+          (cd Auxiliary/MF_FastLeaves_RP && zip -q -r -X "$OUT/fmf-${VERSION}+rp-fastleaves.zip" .)
 
           (cd "$OUT" && sha256sum * > SHA256SUMS.txt && ls -lh)
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: frozen-matcha-${{ steps.version.outputs.version }}
+          name: fmf-${{ steps.version.outputs.version }}
           path: ${{ runner.temp }}/out/*
           if-no-files-found: error
 
@@ -83,9 +83,9 @@ jobs:
           **Contains AI-generated content:** code, documentation and tests in this fork are written with AI assistance under a human maintainer. No AI-generated art assets are included.
 
           ### Assets
-          - `frozen-matcha-${VERSION}.jar` — the mod (data + assets). **Server:** put in `mods/` (remove any older Matcha jar). **Client:** put in `mods/`.
-          - `frozen-matcha-rp-${VERSION}.zip` — resource pack for **clients** (`resourcepacks/`).
-          - `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip` — optional auxiliary resource packs.
+          - `fmf-${VERSION}+mod.jar` - the mod (data + assets). **Server:** put in `mods/` (remove any older Matcha/Frozen Matcha jar). **Client:** put in `mods/`.
+          - `fmf-${VERSION}+rp.zip` - resource pack for **clients** (`resourcepacks/`).
+          - `fmf-${VERSION}+rp-accessible.zip`, `fmf-${VERSION}+rp-fastleaves.zip` - optional auxiliary resource packs.
           - `SHA256SUMS.txt` — checksums.
           EOF
 

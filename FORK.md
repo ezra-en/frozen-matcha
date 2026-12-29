@@ -49,14 +49,14 @@ Nothing in this repository implies endorsement, collaboration or a partnership w
 ### Patches (bug fixes)
 Real defects in the pack that we intend to fix, each in its own clearly described commit:
 
-Fixed in **1.12.10+fork.2**:
+Fixed in **0.3** (introduced in 1.12.10+fork.2):
 
 - **Glass bottle double-refund in potion-based crafting recipes** — removed the 71 criteria for recipes whose ingredient is `minecraft:potion` from `matcha:mechanics/glass_bottle_from_crafting` (vanilla crafting already returns the empty bottle for potions). Raw potion recipes such as `matcha:crafting/mud`, `clay_from_mud_and_potion`, `dough_from_water` and the concrete-from-powder recipes now return one bottle instead of two.
 - **Milk Bottle crafting remainder (extra bowl / missing bottles)** — Milk Bottle is a relabelled `minecraft:beetroot_soup`, so vanilla crafting returns a bowl when it is used as an ingredient. Added `matcha:mechanics/milk_bottle_crafting_remainder` (covers all 15 recipes that consume Milk Bottle): its reward schedules `matcha:mechanics/milk_bottle_crafting_remainder_delayed` 1 tick later (`clear @s minecraft:bowl 1`) and revokes itself. Also added the four missing stroganoff recipes (`crimson`, `red_mushroom`, `springy`, `stroganoff`) to the glass-bottle refund list.
 - **Still open:** stacked water bottle → mud duplication (wiki Known bugs; item-use/remainder interaction, not a recipe — reproduce in-game before patching). Other confirmed bugs will be listed here as we work through them.
 
 ### Compatibility work
-- **Vanilla Refresh:** investigate the `minecraft:recipe` registry-freeze conflict seen with 1.4.32 on 26.3 and test whether 1.4.33 resolves it; document any loader/pack-order fix or workaround (e.g. keeping it disabled until upstream fixes the filter).
+- **Vanilla Refresh:** 1.4.33 still hits the `minecraft:recipe` registry-freeze conflict (its craft advancements reference vanilla recipes Matcha filters out). Handled by the FMF Vanilla Refresh compat mod in `ezra-en/frozen-matcha-compat`.
 
 ### Config (server preferences)
 Our own server plays with different preferences (for example heart loss on death and forced Hard difficulty). Those are **preferences, not patches and not content**: they will live behind optional, documented config (off by default so upstream behaviour is unchanged) rather than being baked into the pack.
@@ -64,16 +64,31 @@ Our own server plays with different preferences (for example heart loss on death
 ### Testing
 Planned checks before releases: static validation of data files, a headless Minecraft 26.3 boot test with the datapack/mod loaded, and compat boot tests with the addons above. See the repository issues/workflows for what is in place.
 
+## Version and artifact naming
+
+Format: `<brand>-<mc>-<upstream>-<rev>+<kind>.<ext>`
+
+- `brand` = `fmf` (Frozen Matcha / FMF; only our name is shortened)
+- `mc` = supported Minecraft version (`26.3`)
+- `upstream` = Matcha Flavoured base version this fork is built on (`1.12.10`)
+- `rev` = Frozen Matcha release number (`0.3`, `0.4`, …; resets to `0.1` on a new MC or upstream base)
+- `kind` = artifact type
+
+Examples for this release:
+
+- `fmf-26.3-1.12.10-0.3+mod.jar` — mod (data + assets); server and client `mods/`
+- `fmf-26.3-1.12.10-0.3+rp.zip` — client resource pack (`resourcepacks/`)
+- `fmf-26.3-1.12.10-0.3+rp-accessible.zip`, `fmf-26.3-1.12.10-0.3+rp-fastleaves.zip` — optional auxiliary resource packs
+- No `+dp.zip` is published (mod-only distribution; the `+dp` kind is reserved)
+
+Internal version string (VERSION, mod metadata, `pack.mcmeta` descriptions, on-load chat message): `<mc>-<upstream>-<rev>` e.g. `26.3-1.12.10-0.3`. Matcha's internal `version_number` score stays the upstream base digits (`11210` for 1.12.10).
+
 ## Building and releasing
 
 - **CI build:** `.github/workflows/build.yml` runs on pushes/PRs to `26.3` and on manual dispatch. It syncs the version metadata and uploads artifact files to the run.
-- **Version source of truth:** the `VERSION` file. Run `node scripts/set-version.mjs <version>` (e.g. `1.12.10+fork.2`) to update it together with the mod metadata (`Auxiliary/MF_mod`), both `pack.mcmeta` descriptions, the on-load chat message, and Matcha's internal `version_number` score (derived from the base version, e.g. `1.12.10` → `11210`).
-- **Publish a release:** bump the version, commit, push to `26.3`, then push a matching tag, e.g. `git tag v1.12.10+fork.2 && git push origin v1.12.10+fork.2`. The tag must match `VERSION` (with a leading `v`); the workflow then publishes a GitHub Release.
-- **Release assets:**
-  - `frozen-matcha-<version>.jar` — the mod (data + assets). Server: `mods/`; client: `mods/`.
-  - `frozen-matcha-rp-<version>.zip` — resource pack for clients (`resourcepacks/`).
-  - `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip` (optional auxiliary resource packs), `SHA256SUMS.txt`.
-- **Mod only:** Frozen Matcha is distributed as a Fabric mod (no datapack download). Server: jar in `mods/`; client: jar in `mods/` + resource-pack zip in `resourcepacks/`.
+- **Version source of truth:** the `VERSION` file. Run `node scripts/set-version.mjs <mc>-<upstream>-<rev>` (e.g. `node scripts/set-version.mjs 26.3-1.12.10-0.3`) to update it together with the mod metadata (`Auxiliary/MF_mod`), both `pack.mcmeta` descriptions, the on-load chat message, and Matcha's internal `version_number` score (derived from the upstream base, e.g. `1.12.10` → `11210`).
+- **Publish a release:** bump the version, commit, push to `26.3`, then push a matching tag, e.g. `git tag v26.3-1.12.10-0.3 && git push origin v26.3-1.12.10-0.3`. Tags are repo-global (not branch-scoped), so the MC version stays in the tag. The tag must match `VERSION` (with a leading `v`); the workflow then publishes a GitHub Release.
+- **Install (mod-only):** server: `+mod.jar` in `mods/`; client: `+mod.jar` in `mods/` + `+rp.zip` in `resourcepacks/`. Optional aux RPs also go in `resourcepacks/`.
 - **Datapack boot test:** `.github/workflows/datapack-release-snapshot.yml` is pinned to Minecraft 26.3.
 
 ## Git history note
