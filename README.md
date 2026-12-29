@@ -1,7 +1,7 @@
-> ## Community continuation (fork)
-> This is a community-maintained fork of **Matcha Flavoured** by Klei (`klei_wright`), taken from upstream commit `383e4fdf` — **1.12.10 for Minecraft 26.3** — after the upstream GitHub repository and Modrinth project went offline in December 2026.
+> ## Community continuation — compatibility & bug-fix only fork
+> This is a community-maintained, **compatibility and bug-fix only** fork of **Matcha Flavoured** by Klei (`klei_wright`), taken from upstream commit `383e4fdf` — **1.12.10 for Minecraft 26.3** — after the upstream GitHub repository and Modrinth project went offline in December 2026.
 >
-> We run a forever world on this pack, so we are continuing maintenance here: keeping it compatible with the addons we use, fixing bugs, and adding optional config for server preferences. See [FORK.md](FORK.md) for what that covers, our compatibility targets, and what we plan to patch.
+> We run a forever world on this pack, so we are keeping it running: preserving compatibility with the addon mods/data packs we use and fixing bugs. This is **not** a content or feature fork — no new items, mechanics, or art. See [FORK.md](FORK.md) for scope, compatibility targets, and what we plan to patch.
 >
 > Not affiliated with or endorsed by the original author. All original work and credits remain; this fork stays under **CC-BY-NC-SA-4.0**. We have not contacted the original author or the community wiki yet; see [FORK.md](FORK.md) for how we plan to handle that.
 >

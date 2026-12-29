@@ -1,13 +1,25 @@
-# Matcha Flavoured — community continuation
+# Matcha Flavoured — community continuation (compatibility & bug-fix only)
 
 This repository is a community fork of [Matcha Flavoured](https://github.com/kleiwright/matcha-flavoured) by Klei (`klei_wright`).
 
 - **Forked from:** upstream `26.3` at commit `383e4fdf` ("Sunflower Variants"), which is **Matcha Flavoured 1.12.10 for Minecraft 26.3**.
 - **Why:** the upstream GitHub repository and Modrinth project were made private / had every version deleted in December 2026. We play on a forever world using Matcha Flavoured, so we need the pack to stay maintained, compatible and bug-fixed for 26.3 going forward.
-- **What it is:** the same datapack/mod (namespaces `matcha:`, `matcha_item:`, `matcha_legacy:`, item ids and components, loot tables, functions and pack filters are kept intact), plus community fixes and optional configuration layered on top.
+- **What it is:** the same datapack/mod (namespaces `matcha:`, `matcha_item:`, `matcha_legacy:`, item ids and components, loot tables, functions and pack filters are kept intact), plus **only** compatibility work and bug fixes. We are not adding new content, features, mechanics or art.
 - **What it is not:** an official release, and not affiliated with or endorsed by Klei. If the upstream project returns, we want to rebase our changes on top of it.
 - **AI-assisted:** code, documentation and tests in this fork are written with AI assistance, under a human maintainer who reviews and owns the changes.
 - **No new art assets:** this fork does not plan to add its own textures, models or other art. Art and visual compatibility stay with the existing companion/addon projects; our focus is keeping the data/code side stable so those can keep doing the art.
+
+## Scope
+
+**In scope**
+- Compatibility with addon mods/data packs (the table below) and mods that interact with Matcha's vanilla data overrides (e.g. Vanilla Refresh).
+- Bug fixes for defects in the 1.12.10 code/data, each in a clearly described commit.
+- Compatibility tests and a headless boot test.
+
+**Out of scope**
+- New content or features: items, blocks, mobs, structures, foods, enchantments, progression changes.
+- New art assets (textures, models, music) — those stay with the existing companion/art projects.
+- Rebalancing or design changes to upstream behaviour. Personal server preferences (heart loss, forced Hard) are not part of the core fork and only exist, if at all, in an optional off-by-default config layer.
 
 ## Compatibility targets
 
@@ -44,7 +56,7 @@ Real defects in the pack that we intend to fix, each in its own clearly describe
 - **Vanilla Refresh:** investigate the `minecraft:recipe` registry-freeze conflict seen with 1.4.32 on 26.3 and test whether 1.4.33 resolves it; document any loader/pack-order fix or workaround (e.g. keeping it disabled until upstream fixes the filter).
 
 ### Config (server preferences)
-Our own server plays with different preferences (for example heart loss on death and forced Hard difficulty). Those are **preferences, not patches**: they will live behind optional, documented config (off by default so upstream behaviour is unchanged) rather than being baked into the pack.
+Our own server plays with different preferences (for example heart loss on death and forced Hard difficulty). Those are **preferences, not patches and not content**: they will live behind optional, documented config (off by default so upstream behaviour is unchanged) rather than being baked into the pack.
 
 ### Testing
 Planned checks before releases: static validation of data files, a headless Minecraft 26.3 boot test with the datapack/mod loaded, and compat boot tests with the addons above. See the repository issues/workflows for what is in place.
