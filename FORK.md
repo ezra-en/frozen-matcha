@@ -1,6 +1,6 @@
-# Matcha Flavoured — community continuation (compatibility & bug-fix only)
+# Frozen Matcha — compatibility & bug-fix only continuation of Matcha Flavoured
 
-This repository is an unofficial community **derivative work** of **Matcha Flavoured** by Klei (`klei_wright`).
+**Frozen Matcha** is the working name of this unofficial community **derivative work** of **Matcha Flavoured** by Klei (`klei_wright`). The name is deliberately distinct to make clear this is a separate community continuation, not an official Matcha Flavoured release.
 
 - **Derivative work:** based on Matcha Flavoured upstream `26.3` at commit `383e4fdf` ("Sunflower Variants"), which is **Matcha Flavoured 1.12.10 for Minecraft 26.3**. The original GitHub repository and Modrinth project were taken down in December 2026, so **we cannot provide links to them** — we credit the original by name and author only.
 - **Why:** the upstream GitHub repository and Modrinth project were made private / had every version deleted in December 2026. We play on a forever world using Matcha Flavoured, so we need the pack to stay maintained, compatible and bug-fixed for 26.3 going forward.
@@ -69,9 +69,9 @@ Planned checks before releases: static validation of data files, a headless Mine
 - **Version source of truth:** the `VERSION` file. Run `node scripts/set-version.mjs <version>` (e.g. `1.12.10+fork.2`) to update it together with the mod metadata (`Auxiliary/MF_mod`), both `pack.mcmeta` descriptions, the on-load chat message, and Matcha's internal `version_number` score (derived from the base version, e.g. `1.12.10` → `11210`).
 - **Publish a release:** bump the version, commit, push to `26.3`, then push a matching tag, e.g. `git tag v1.12.10+fork.2 && git push origin v1.12.10+fork.2`. The tag must match `VERSION` (with a leading `v`); the workflow then publishes a GitHub Release.
 - **Release assets:**
-  - `matcha-flavoured-<version>.jar` — the mod (data + assets). Server: `mods/`; client: `mods/`.
-  - `MFRP_<version>_26_3.zip` — resource pack for clients (`resourcepacks/`).
-  - `matcha-flavoured-datapack-<version>.zip`, `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip`, `SHA256SUMS.txt`.
+  - `frozen-matcha-<version>.jar` — the mod (data + assets). Server: `mods/`; client: `mods/`.
+  - `frozen-matcha-rp-<version>.zip` — resource pack for clients (`resourcepacks/`).
+  - `frozen-matcha-datapack-<version>.zip`, `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip`, `SHA256SUMS.txt`.
 - **Datapack boot test:** `.github/workflows/datapack-release-snapshot.yml` is pinned to Minecraft 26.3.
 
 ## Git history note
@@ -80,9 +80,9 @@ The upstream repository was deleted/made private before a complete clone could b
 
 ## Modrinth listing (draft — not published yet)
 
-When registering the new Modrinth project, the page must state up front:
+When registering the new Modrinth project (**Frozen Matcha**), the page must state up front:
 
-> **Unofficial derivative work.** This project is a community compatibility and bug-fix continuation of **Matcha Flavoured** by Klei (`klei_wright`), based on the 1.12.10 for Minecraft 26.3 snapshot (upstream commit `383e4fdf`). The original Modrinth project and GitHub repository were taken down in December 2026, so no links to them are available. This project is not affiliated with or endorsed by the original author. All original code, data, textures, music and credits remain the work of Klei and the Matcha Flavoured contributors. Licensed under CC-BY-NC-SA-4.0.
+> **Frozen Matcha — unofficial derivative work.** This project is a community compatibility and bug-fix continuation of **Matcha Flavoured** by Klei (`klei_wright`), based on the 1.12.10 for Minecraft 26.3 snapshot (upstream commit `383e4fdf`). The original Modrinth project and GitHub repository were taken down in December 2026, so no links to them are available. This project is not affiliated with or endorsed by the original author. All original code, data, textures, music and credits remain the work of Klei and the Matcha Flavoured contributors. Licensed under CC-BY-NC-SA-4.0.
 >
 > **Contains AI-generated content:** code, documentation and tests in this fork are written with AI assistance, under a human maintainer who reviews and owns the changes. No AI-generated art assets are included; all textures, models and audio remain the human-made originals from the Matcha Flavoured contributors and addon authors.
 

@@ -52,13 +52,13 @@ jobs:
           cp -r MF_datapack/. Auxiliary/MF_mod/
           cp -r MF_resourcepack/assets Auxiliary/MF_mod/assets
           cp MF_resourcepack/translation_credits.md Auxiliary/MF_mod/translation_credits.md
-          (cd Auxiliary/MF_mod && zip -q -r -X "$OUT/matcha-flavoured-${VERSION}.jar" .)
+          (cd Auxiliary/MF_mod && zip -q -r -X "$OUT/frozen-matcha-${VERSION}.jar" .)
 
           # Resource pack (clients)
-          (cd MF_resourcepack && zip -q -r -X "$OUT/MFRP_${VERSION}_26_3.zip" .)
+          (cd MF_resourcepack && zip -q -r -X "$OUT/frozen-matcha-rp-${VERSION}.zip" .)
 
           # Datapack-only zip
-          (cd MF_datapack && zip -q -r -X "$OUT/matcha-flavoured-datapack-${VERSION}.zip" .)
+          (cd MF_datapack && zip -q -r -X "$OUT/frozen-matcha-datapack-${VERSION}.zip" .)
 
           # Auxiliary packs
           (cd Auxiliary/MF_Accesible_RP && zip -q -r -X "$OUT/MF_Accesible_RP.zip" .)
@@ -69,7 +69,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: matcha-flavoured-${{ steps.version.outputs.version }}
+          name: frozen-matcha-${{ steps.version.outputs.version }}
           path: ${{ runner.temp }}/out/*
           if-no-files-found: error
 
@@ -79,16 +79,16 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           cat > "$RUNNER_TEMP/release-body.md" <<EOF
-          ## Matcha Flavoured ${VERSION} — community compatibility & bug-fix fork (unofficial)
+          ## Frozen Matcha ${VERSION} — community compatibility & bug-fix fork of Matcha Flavoured (unofficial)
 
           Unofficial derivative work of **Matcha Flavoured** by Klei (`klei_wright`), based on 1.12.10 for Minecraft 26.3 (upstream commit `383e4fdf`). The original repository and Modrinth project were taken down in December 2026, so no upstream links are available. Not affiliated with or endorsed by the original author. Licensed CC-BY-NC-SA-4.0.
 
           **Contains AI-generated content:** code, documentation and tests in this fork are written with AI assistance under a human maintainer. No AI-generated art assets are included.
 
           ### Assets
-          - `matcha-flavoured-${VERSION}.jar` — the mod (data + assets). **Server:** put in `mods/` (remove any older Matcha jar). **Client:** put in `mods/`.
-          - `MFRP_${VERSION}_26_3.zip` — resource pack for **clients** (`resourcepacks/`).
-          - `matcha-flavoured-datapack-${VERSION}.zip` — datapack-only zip (optional).
+          - `frozen-matcha-${VERSION}.jar` — the mod (data + assets). **Server:** put in `mods/` (remove any older Matcha jar). **Client:** put in `mods/`.
+          - `frozen-matcha-rp-${VERSION}.zip` — resource pack for **clients** (`resourcepacks/`).
+          - `frozen-matcha-datapack-${VERSION}.zip` — datapack-only zip (optional).
           - `MF_Accesible_RP.zip`, `MF_FastLeaves_RP.zip` — optional auxiliary resource packs.
           - `SHA256SUMS.txt` — checksums.
           EOF
@@ -97,7 +97,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3.0.3
         with:
-          name: Matcha Flavoured ${{ steps.version.outputs.version }} (community compatibility & bug-fix fork)
+          name: Frozen Matcha ${{ steps.version.outputs.version }} (compat + bug-fix fork of Matcha Flavoured)
           body_path: ${{ runner.temp }}/release-body.md
           files: ${{ runner.temp }}/out/*
           fail_on_unmatched_files: true
