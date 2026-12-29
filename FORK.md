@@ -6,24 +6,29 @@ This repository is a community fork of [Matcha Flavoured](https://github.com/kle
 - **Why:** the upstream GitHub repository and Modrinth project were made private / had every version deleted in December 2026. We play on a forever world using Matcha Flavoured, so we need the pack to stay maintained, compatible and bug-fixed for 26.3 going forward.
 - **What it is:** the same datapack/mod (namespaces `matcha:`, `matcha_item:`, `matcha_legacy:`, item ids and components, loot tables, functions and pack filters are kept intact), plus community fixes and optional configuration layered on top.
 - **What it is not:** an official release, and not affiliated with or endorsed by Klei. If the upstream project returns, we want to rebase our changes on top of it.
+- **AI-assisted:** code, documentation and tests in this fork are written with AI assistance, under a human maintainer who reviews and owns the changes.
+- **No new art assets:** this fork does not plan to add its own textures, models or other art. Art and visual compatibility stay with the existing companion/addon projects; our focus is keeping the data/code side stable so those can keep doing the art.
 
 ## Compatibility targets
 
 We keep these addons working with the fork:
 
-| Addon | Link | Notes |
-|---|---|---|
-| Matcha Flavoured Companion | <https://modrinth.com/mod/matcha-flavoured-companion> | Client-side visual/JEI/advancement companion |
-| Matcha's Delight (Matcha Flavoured x Farmer's Delight compat) | <https://modrinth.com/datapack/matcha-flavoured-x-farmers-delight-compat> | Farmer's Delight recipes/loot integration |
-| Naturalist compat (Natural Matcha) | <https://modrinth.com/datapack/natural-matcha-matcha-flavoured-compat-x-naturalist> | Naturalist integration |
-| Matcha Structure Loot | <https://modrinth.com/datapack/matchas-structure-loot> | Structure loot integration; overlays `data/matcha/loot_table` |
+| Addon | Link | What it touches | Status (checked 2026-12-29) |
+|---|---|---|---|
+| Matcha Flavoured Companion | <https://modrinth.com/mod/matcha-flavoured-companion> | Client-side only: visuals, JEI/creative item catalogue, advancements; detects the Matcha profile from world content / installed mod | **Target — needs a compatibility test.** v1.5.6's 26.3 profile was last checked against 1.12.7-beta, so detection of the 1.12.10 fork must be verified |
+| Matcha's Delight (Matcha Flavoured x Farmer's Delight compat) | <https://modrinth.com/datapack/matcha-flavoured-x-farmers-delight-compat> | Farmer's Delight recipes / loot integration | **Target — to audit and boot-test** |
+| Natural Matcha (Matcha Flavoured x Naturalist compat) | <https://modrinth.com/datapack/natural-matcha-matcha-flavoured-compat-x-naturalist> | Naturalist integration | **Target — to audit and boot-test** |
+| Matcha Structure Loot | <https://modrinth.com/datapack/matchas-structure-loot> | Overlays `data/matcha/loot_table/**` (v5.3 ships 348 Matcha loot tables) | **Layout matches 1.12.10** apart from 4 new 1.12.10 food tables and 1 stale extra; boot test pending |
 
-Compatibility means we do not rename or remove existing ids, namespaces, function paths, tags, scoreboards or pack filters those addons rely on, and we test boots with them installed.
+Compatibility means we do not rename or remove existing ids, namespaces, function paths, tags, scoreboards or pack filters those addons rely on, and we test boots with them installed. Statuses above say what has actually been verified so far — not what we hope will work.
 
-## Community and upstream relations
+## Contact, credits and listings
 
-- **Wiki:** we want to work with the community wiki at <https://matchaflavo.red> (`matchaflavou.red`) so that bug reports, known issues and compatibility notes for the fork stay in sync with the wiki. If you maintain the wiki, get in touch via an issue here.
-- **Modrinth:** the fork is not on Modrinth yet. Once we have a tested build, we plan to register a new, clearly-labelled community continuation project (new project id — not a claim on the offline upstream project), with the original author credited and the same CC-BY-NC-SA-4.0 license.
+Nothing in this repository implies endorsement, collaboration or a partnership with anyone yet.
+
+- **Original author (Klei / `klei_wright`):** we have not contacted him yet. We plan to send one gentle, private heads-up — who we are, why the fork exists (forever world on 1.12.10), that it is CC-BY-NC-SA-4.0 with full credit, and that we will rename, rebase or take it down if asked. No public pressure and no questions about the situation that took the upstream project offline.
+- **Community wiki (<https://matchaflavo.red>):** not contacted yet, and nothing here claims their involvement. If it is welcome, we would like to ask the maintainers how — or whether — they want fork bug reports, known issues or compatibility notes referenced.
+- **Modrinth:** the fork is not on Modrinth yet. Once we have a tested build we plan to register a new, clearly-labelled "unofficial community continuation" project (new project id, not a claim on the offline upstream project), crediting the original author and using the same CC-BY-NC-SA-4.0 license.
 - **Upstream:** if Klei returns and reopens the original project, we would rather merge our patches back / rebase on their release than compete with it.
 
 ## Roadmap

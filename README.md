@@ -3,7 +3,9 @@
 >
 > We run a forever world on this pack, so we are continuing maintenance here: keeping it compatible with the addons we use, fixing bugs, and adding optional config for server preferences. See [FORK.md](FORK.md) for what that covers, our compatibility targets, and what we plan to patch.
 >
-> Not affiliated with or endorsed by the original author. All original work and credits remain; this fork stays under **CC-BY-NC-SA-4.0**. We aim to work with the community wiki at <https://matchaflavo.red> on known issues and compatibility notes.
+> Not affiliated with or endorsed by the original author. All original work and credits remain; this fork stays under **CC-BY-NC-SA-4.0**. We have not contacted the original author or the community wiki yet; see [FORK.md](FORK.md) for how we plan to handle that.
+>
+> **AI-assisted:** code, documentation and tests in this fork are written with AI assistance, under a human maintainer. **No new art assets** are planned here — art and visual compatibility stay with the existing companion/addon mods.
 
 ![Minecraft Matcha Flavoured - A datapack designed to reward casual players. No more mob grinders, xp farms, or villager torture chambers](https://cdn.modrinth.com/data/cached_images/9fe0e32873c6558ff6c38765b432bdc4da8bc676.png)
 
