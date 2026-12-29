@@ -1,0 +1,2 @@
+schedule function matcha:mechanics/milk_bottle_crafting_remainder_delayed 1t append
+advancement revoke @s only matcha:mechanics/milk_bottle_crafting_remainder

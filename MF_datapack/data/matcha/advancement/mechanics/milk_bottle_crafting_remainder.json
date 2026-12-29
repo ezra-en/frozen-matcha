@@ -1,0 +1,119 @@
+{
+	"parent": "matcha:imm_revoke",
+	"criteria": {
+		"crafted_cake": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/cake"
+			}
+		},
+		"crafted_cheese": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/cheese"
+			}
+		},
+		"crafted_chorus_mochi": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/chorus_mochi"
+			}
+		},
+		"crafted_crimson_stroganoff": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/crimson_stroganoff"
+			}
+		},
+		"crafted_glow_berry_crumble": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/glow_berry_crumble"
+			}
+		},
+		"crafted_ice_cream": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/ice_cream"
+			}
+		},
+		"crafted_latke": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/latke"
+			}
+		},
+		"crafted_oatmeal": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/oatmeal"
+			}
+		},
+		"crafted_red_mushroom_stroganoff": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/red_mushroom_stroganoff"
+			}
+		},
+		"crafted_springy_stroganoff": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/springy_stroganoff"
+			}
+		},
+		"crafted_stroganoff": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/stroganoff"
+			}
+		},
+		"crafted_uncooked_green_curry": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/uncooked_green_curry"
+			}
+		},
+		"crafted_uncooked_paneer_makhani": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/uncooked_paneer_makhani"
+			}
+		},
+		"crafted_uncooked_pumpkin_curry": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/uncooked_pumpkin_curry"
+			}
+		},
+		"crafted_warped_stroganoff": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "matcha:food/crafting/warped_stroganoff"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"crafted_cake",
+			"crafted_cheese",
+			"crafted_chorus_mochi",
+			"crafted_crimson_stroganoff",
+			"crafted_glow_berry_crumble",
+			"crafted_ice_cream",
+			"crafted_latke",
+			"crafted_oatmeal",
+			"crafted_red_mushroom_stroganoff",
+			"crafted_springy_stroganoff",
+			"crafted_stroganoff",
+			"crafted_uncooked_green_curry",
+			"crafted_uncooked_paneer_makhani",
+			"crafted_uncooked_pumpkin_curry",
+			"crafted_warped_stroganoff"
+		]
+	],
+	"rewards": {
+		"function": "matcha:mechanics/advancement_milk_bottle_crafting_remainder",
+		"loot": [],
+		"recipes": []
+	}
+}
