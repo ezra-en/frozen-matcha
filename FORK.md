@@ -79,7 +79,7 @@ Examples for this release:
 - `fmf-26.3-1.12.10-0.3+mod.jar` — mod (data + assets); server and client `mods/`
 - `fmf-26.3-1.12.10-0.3+rp.zip` — client resource pack (`resourcepacks/`)
 - `fmf-26.3-1.12.10-0.3+rp-accessible.zip`, `fmf-26.3-1.12.10-0.3+rp-fastleaves.zip` — optional auxiliary resource packs
-- No `+dp.zip` is published (mod-only distribution; the `+dp` kind is reserved)
+- `+dp.zip` is reserved for best-effort datapack builds when published (mod jar remains the primary/supported artifact; no `+dp.zip` is required for every release)
 
 Internal version string (VERSION, mod metadata, `pack.mcmeta` descriptions, on-load chat message): `<mc>-<upstream>-<rev>` e.g. `26.3-1.12.10-0.3`. Matcha's internal `version_number` score stays the upstream base digits (`11210` for 1.12.10).
 
@@ -88,7 +88,7 @@ Internal version string (VERSION, mod metadata, `pack.mcmeta` descriptions, on-l
 - **CI build:** `.github/workflows/build.yml` runs on pushes/PRs to `26.3` and on manual dispatch. It syncs the version metadata and uploads artifact files to the run.
 - **Version source of truth:** the `VERSION` file. Run `node scripts/set-version.mjs <mc>-<upstream>-<rev>` (e.g. `node scripts/set-version.mjs 26.3-1.12.10-0.3`) to update it together with the mod metadata (`Auxiliary/MF_mod`), both `pack.mcmeta` descriptions, the on-load chat message, and Matcha's internal `version_number` score (derived from the upstream base, e.g. `1.12.10` → `11210`).
 - **Publish a release:** bump the version, commit, push to `26.3`, then push a matching tag, e.g. `git tag v26.3-1.12.10-0.3 && git push origin v26.3-1.12.10-0.3`. Tags are repo-global (not branch-scoped), so the MC version stays in the tag. The tag must match `VERSION` (with a leading `v`); the workflow then publishes a GitHub Release.
-- **Install (mod-only):** server: `+mod.jar` in `mods/`; client: `+mod.jar` in `mods/` + `+rp.zip` in `resourcepacks/`. Optional aux RPs also go in `resourcepacks/`.
+- **Install (mod-first):** recommended/supported — server: `+mod.jar` in `mods/`; client: `+mod.jar` in `mods/` + `+rp.zip` in `resourcepacks/`. Optional aux RPs also go in `resourcepacks/`. Datapack (`+dp.zip`) builds may be published as best-effort for datapack-only players when feasible; mod install remains the primary/tested path.
 - **Datapack boot test:** `.github/workflows/datapack-release-snapshot.yml` is pinned to Minecraft 26.3.
 
 ## Git history note

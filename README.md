@@ -5,7 +5,7 @@
 Unofficial, community-maintained **compatibility and bug-fix only** continuation of **Matcha Flavoured** by Klei (`klei_wright`), based on upstream commit `383e4fdf` (Matcha Flavoured 1.12.10 for Minecraft 26.3). Not affiliated with or endorsed by the original author.
 
 - **Scope:** keep Matcha working (compat + bug fixes). No new content, mechanics, or art. See [FORK.md](FORK.md).
-- **Distribution:** mod-only. Releases live on [GitHub Releases](https://github.com/ezra-en/frozen-matcha/releases).
+- **Distribution:** mod-first. The mod jar is the recommended/supported install; datapack zips may be provided as best-effort for datapack-only players when feasible. Releases live on [GitHub Releases](https://github.com/ezra-en/frozen-matcha/releases).
 - **Compat mods:** small FMF compat jars (separate repo) for addon interactions: [ezra-en/frozen-matcha-compat](https://github.com/ezra-en/frozen-matcha-compat).
 - **Issues / feedback:** <https://github.com/ezra-en/frozen-matcha/issues> (not the old upstream form).
 - **License:** [CC-BY-NC-SA-4.0](LICENSE) (same as upstream). Original code/data/assets/credits remain Klei's and Matcha Flavoured contributors'.
@@ -13,11 +13,13 @@ Unofficial, community-maintained **compatibility and bug-fix only** continuation
 
 ## Install (Frozen Matcha)
 
-Frozen Matcha is published as a **mod jar** (data + assets). No `+dp.zip` is published.
+**Recommended (supported): mod install.**
 
 - **Server:** put `fmf-<mc>-<upstream>-<rev>+mod.jar` in `mods/`.
 - **Client:** put the same `+mod.jar` in `mods/` **and** `fmf-<mc>-<upstream>-<rev>+rp.zip` in `resourcepacks/` (enable it).
 - Optional auxiliary RPs (e.g. accessible / fastleaves) also go in `resourcepacks/`.
+
+**Datapack install (best-effort):** if a `+dp.zip` is published for a release, you can use it as a datapack (with the matching RP on the client) instead of the mod jar. Datapack support is secondary/best-effort — the mod jar is the tested path.
 
 If it loaded, you'll see the "Matcha Flavoured is now loaded" chat message on reload/world load. For versioning/build/release details, see [FORK.md](FORK.md).
 
