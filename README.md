@@ -1,15 +1,38 @@
 <p align="center"><img src="icon.png" alt="Frozen Matcha icon" width="240"></p>
 
-> ## Frozen Matcha — compatibility & bug-fix only continuation of Matcha Flavoured
-> **Frozen Matcha** is the working name of this unofficial, community-maintained, **compatibility and bug-fix only** fork (derivative work) of **Matcha Flavoured** by Klei (`klei_wright`), based on upstream commit `383e4fdf` — **1.12.10 for Minecraft 26.3**. The original GitHub repository and Modrinth project were taken down in December 2026, so we cannot provide links to them. Not affiliated with or endorsed by the original author. All original code, data, assets and credits remain the work of Klei and the Matcha Flavoured contributors; this fork stays under **CC-BY-NC-SA-4.0**.
->
-> We run a forever world on this pack, so we are keeping it running: preserving compatibility with the addon mods/data packs we use and fixing bugs. This is **not** a content or feature fork — no new items, mechanics, or art. See [FORK.md](FORK.md) for scope, compatibility targets, and what we plan to patch. We have not contacted the original author or the community wiki yet; see [FORK.md](FORK.md) for how we plan to handle that.
->
-> **AI-assisted:** code, documentation and tests in this fork are written with AI assistance, under a human maintainer. **No new art assets** are planned here — art and visual compatibility stay with the existing companion/addon mods.
+# Frozen Matcha (FMF)
+
+Unofficial, community-maintained **compatibility and bug-fix only** continuation of **Matcha Flavoured** by Klei (`klei_wright`), based on upstream commit `383e4fdf` (Matcha Flavoured 1.12.10 for Minecraft 26.3). Not affiliated with or endorsed by the original author.
+
+- **Scope:** keep Matcha working (compat + bug fixes). No new content, mechanics, or art. See [FORK.md](FORK.md).
+- **Distribution:** mod-only. Releases live on [GitHub Releases](https://github.com/ezra-en/frozen-matcha/releases).
+- **Compat mods:** small FMF compat jars (separate repo) for addon interactions: [ezra-en/frozen-matcha-compat](https://github.com/ezra-en/frozen-matcha-compat).
+- **Issues / feedback:** <https://github.com/ezra-en/frozen-matcha/issues> (not the old upstream form).
+- **License:** [CC-BY-NC-SA-4.0](LICENSE) (same as upstream). Original code/data/assets/credits remain Klei's and Matcha Flavoured contributors'.
+- **AI-assisted:** code/docs/tests in this fork are written with AI assistance under a human maintainer. No new art assets.
+
+## Install (Frozen Matcha)
+
+Frozen Matcha is published as a **mod jar** (data + assets). No `+dp.zip` is published.
+
+- **Server:** put `fmf-<mc>-<upstream>-<rev>+mod.jar` in `mods/`.
+- **Client:** put the same `+mod.jar` in `mods/` **and** `fmf-<mc>-<upstream>-<rev>+rp.zip` in `resourcepacks/` (enable it).
+- Optional auxiliary RPs (e.g. accessible / fastleaves) also go in `resourcepacks/`.
+
+If it loaded, you'll see the "Matcha Flavoured is now loaded" chat message on reload/world load. For versioning/build/release details, see [FORK.md](FORK.md).
+
+## Credits / attribution
+
+Matcha Flavoured was created by **Klei** (`klei_wright`). All original textures, music, code, data, translations, and credits belong to Klei and the upstream Matcha Flavoured contributors (see the archived README below for the full upstream credits/special thanks). Frozen Matcha is an unofficial derivative continuation under the same CC-BY-NC-SA-4.0 license.
+
+<details>
+<summary>Archive: original Matcha Flavoured README (upstream 1.12.10, by Klei) — kept for attribution/history</summary>
+
+> The content below is the original upstream README (with a few Frozen Matcha maintainer notes where the original links/contact info are outdated). It is preserved for attribution and historical context; Frozen Matcha's current install/release info is above.
 
 Matcha Flavoured is a datapack designed to reward casual and non-technical players who don't enjoy making mob farms, or engaging in the technical aspects of minecraft. The goal being for casual players, who like to play slowly, to be able to gather the same amount of resources technical players do in the same amount of time. 
 
-This Github repo is for a more developer-facing community. If you'd like to help, you're in the right place! Otherwise, you may find it better to go check out the Modrinth page — the original project has since been taken down, see [FORK.md](FORK.md).
+This Github repo is for a more developer-facing community. If you'd like to help, you're in the right place! Otherwise, you may find it better to go check out the Modrinth page - the original project has since been taken down, see [FORK.md](FORK.md).
 
 
 ## Contents
@@ -65,9 +88,9 @@ You might not want to put this into a pre-existing world, as items have been shu
 
 > **Frozen Matcha maintainer note:** everything in this section is kept from the old upstream README for history and is **outdated**.
 > - **We are not asking for donations.** The Ko-fi below belongs to the original author (Klei), not to this fork.
-> - **Feedback, suggestions and bugs:** please open a **GitHub issue** at <https://github.com/ezra-en/frozen-matcha/issues> — do not use the old Google Form.
+> - **Feedback, suggestions and bugs:** please open a **GitHub issue** at <https://github.com/ezra-en/frozen-matcha/issues> - do not use the old Google Form.
 
-~~So there's bound to be bugs and issues I haven’t found. Please excuse my amateur production and if you have feedback, suggestions, or bugs, let me know [here](https://docs.google.com/forms/d/e/1FAIpQLSefX4JnnXGkIhsP_B8fmuy8_X3bf2XOAWzMqDVg-L0BM8ZZUA/viewform?usp=sharing&ouid=113389663213152539829).~~
+~~So there's bound to be bugs and issues I haven't found. Please excuse my amateur production and if you have feedback, suggestions, or bugs, let me know [here](https://docs.google.com/forms/d/e/1FAIpQLSefX4JnnXGkIhsP_B8fmuy8_X3bf2XOAWzMqDVg-L0BM8ZZUA/viewform?usp=sharing&ouid=113389663213152539829).~~
 
 ~~Also I have a Kofi: [Kofi](https://ko-fi.com/kleiwright)~~
 
@@ -83,9 +106,6 @@ You might not want to put this into a pre-existing world, as items have been shu
 - Apparently, someone has! [Matcha-Vanilla Flavoured Resource Pack](https://www.planetminecraft.com/texture-pack/matcha-vanilla-flavoured/)
  
 - **Mod Integration**: I'm looking into once slot sources become available
-
-### Compat mods
-Small FMF compatibility mods (separate jars, no datapacks) for addon mods that need patches to work with Frozen Matcha live at **[ezra-en/frozen-matcha-compat](https://github.com/ezra-en/frozen-matcha-compat)** (e.g. Matcha Flavoured Companion, Matcha's Delight + Hands-On Delight, Vanilla Refresh, Icy's Better Horses).
 
 
 ## Credits
@@ -165,11 +185,11 @@ Talk to the project manager, Nat. You can find the discord here: [discord](https
 ### Special Thanks & Inspirational Artists
 ***None of these people know of nor endorse me!**
 #### Raspmarry
-  I really enjoyed my time with Raspberry Flavoured. I think the design and attention to the resource economy and progression was stellar. Truly reworking the create mod into a brilliantly designed progression. I can’t give this modpack more praise. Electrum, Shakudo, Hepatizon, and Divine Fragments were directly inspired by this mod; plus much more!
+  I really enjoyed my time with Raspberry Flavoured. I think the design and attention to the resource economy and progression was stellar. Truly reworking the create mod into a brilliantly designed progression. I can't give this modpack more praise. Electrum, Shakudo, Hepatizon, and Divine Fragments were directly inspired by this mod; plus much more!
   
-  Go check out Raspmary’s modpack [here](https://www.curseforge.com/minecraft/modpacks/raspberry-flavoured).
+  Go check out Raspmary's modpack [here](https://www.curseforge.com/minecraft/modpacks/raspberry-flavoured).
 #### JermsyBoy
-  My resource pack was made to mirror JermsyBoy’s original texture pack as closely as possible. I thought he did great work but unfortunately has since stopped developing the project. Further, the textures had copyright protections on them, thus my pack was made to mimic it whilst still allowing everyone to modify and steal textures as they wish. 
+  My resource pack was made to mirror JermsyBoy's original texture pack as closely as possible. I thought he did great work but unfortunately has since stopped developing the project. Further, the textures had copyright protections on them, thus my pack was made to mimic it whilst still allowing everyone to modify and steal textures as they wish. 
   
   His original [texture pack](https://www.curseforge.com/minecraft/texture-packs/a-little-taste-of-jerm).
   He also has a [youtube channel](https://www.youtube.com/channel/UCICnSwa3x5sHTWmTP6YO30w), and has some stunning builds. 
@@ -189,3 +209,6 @@ Talk to the project manager, Nat. You can find the discord here: [discord](https
   Provided a framework for looting shears. 
   
   Their [datapack](https://modrinth.com/datapack/purpurpacks-looting-shears?version=26.1&loader=datapack).
+
+
+</details>
