@@ -84,6 +84,9 @@ You might not want to put this into a pre-existing world, as items have been shu
  
 - **Mod Integration**: I'm looking into once slot sources become available
 
+### Compat mods
+Small FMF compatibility mods (separate jars, no datapacks) for addon mods that need patches to work with Frozen Matcha live at **[ezra-en/frozen-matcha-compat](https://github.com/ezra-en/frozen-matcha-compat)** (e.g. Matcha Flavoured Companion, Matcha's Delight + Hands-On Delight, Vanilla Refresh, Icy's Better Horses).
+
 
 ## Credits
 ### Proper Credits

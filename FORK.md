@@ -23,7 +23,7 @@
 
 ## Compatibility targets
 
-We keep these addons working with the fork:
+We keep these addons working with the fork. Small FMF compat jars we ship for addon interactions live in <https://github.com/ezra-en/frozen-matcha-compat>.
 
 | Addon | Link | What it touches | Status (checked 2026-12-29) |
 |---|---|---|---|
